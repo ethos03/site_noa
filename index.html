@@ -79,6 +79,7 @@ body.admin small{color:#9aa3bd}
 .article{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--trait)}.article img{width:44px;height:44px;object-fit:cover;border-radius:8px}.article span{flex:1}
 @media(max-width:820px){.dash,.deux{grid-template-columns:minmax(0,1fr)}.dash{align-content:start}.cote{flex-direction:row;overflow-x:auto;white-space:nowrap;border:0;border-bottom:1px solid var(--trait)}.zone{padding:1rem}}
 .texte{max-width:680px}.texte h2{margin-top:1.6rem}
+.jauge{display:block;height:4px;background:#8b5cf6;border-radius:4px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -183,6 +184,16 @@ function liste(){
     + `<div class="pages"><small>Page ${etat.page} / ${max} · ${(etat.page-1)*par+1}–${(etat.page-1)*par+part.length} sur ${items.length}</small><button data-p="-1" ${etat.page===1?"disabled":""}>Précédent</button>${pages}<button data-p="1" ${etat.page===max?"disabled":""}>Suivant</button></div>`);
 }
 
+/* Compte un clic par maillot et par onglet (jamais les clics de l'administrateur) */
+async function compterClic(k){
+  if(!db) return;
+  try {
+    if((await db.auth.getSession()).data.session || sessionStorage.getItem("noa_clic_"+k)) return;
+    sessionStorage.setItem("noa_clic_"+k,"1");
+    await db.rpc("compter_clic",{p_cle:k});
+  } catch {}
+}
+
 /* ---------- Fenêtre maillot ---------- */
 function fiche(){
   const [id,v] = vue[rang].split(":"), t = team(id), d = $("#fiche");
@@ -226,8 +237,8 @@ function pageCredits(){
   <h2>Hébergeur</h2><p>Render Services, Inc.<br>525 Brannan Street, Ste 300, San Francisco, CA 94107, États-Unis<br>Téléphone : +1 415 319 8186<br>render.com</p>
   <h2>Données personnelles</h2>
   <p>Ce site n'affiche pas de publicité et ne demande aucun compte aux visiteurs.</p>
-  <p>Mesure d'audience : seul un total de visites par jour est enregistré dans notre base (Supabase, serveurs à Francfort).</p>
-  <p>Sur votre appareil : votre sélection de maillots est gardée dans le stockage local jusqu'à ce que vous l'effaciez. Un repère de visite est gardé le temps de l'onglet.</p>
+  <p>Mesure d'audience : seuls un total de visites par jour et un total de clics par maillot sont enregistrés dans notre base (Supabase, serveurs à Francfort).</p>
+  <p>Sur votre appareil : votre sélection de maillots est gardée dans le stockage local jusqu'à ce que vous l'effaciez. Des repères de visite et de clic sont gardés le temps de l'onglet.</p>
   <p>Prestataires : Render (hébergement), Supabase (base de données), Google Fonts (polices) et jsDelivr (bibliothèque technique) reçoivent des données techniques, dont votre adresse IP, pour fournir leur service. Certains sont situés hors de l'Union européenne.</p>
   <p>Si vous nous écrivez, vos messages servent uniquement à vous répondre.</p>
   <p>Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, ou vous opposer à leur traitement, à l'adresse de contact. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
@@ -290,7 +301,15 @@ async function tableau(){
   const fr = d => d.split("-").reverse().join("/");
   const stat = (titre,n,note) => `<div class="bloc">${titre}<b>${n.toLocaleString("fr-FR")}</b><small>${note}</small></div>`;
   const ligne = (m,suppr) => `<div class="article"><img src="${esc(m.url)}" alt=""><span>${esc(m.equipe)}<br><small>${V[m.version]}, ${esc(m.saison)}</small></span>${suppr ? `<button data-suppr="${esc(m.id)}" data-url="${esc(m.url)}">Supprimer</button>` : ""}</div>`;
+  const clics = Object.fromEntries(ok(await db.from("clics").select("cle,n").limit(1000)).map(x => [x.cle, Number(x.n)]));
+  const rang_ = teams.flatMap(t => Object.keys(V).filter(v => t.ph[v]).map(v => ({t,v,n:clics[t.id+":"+v] || 0}))).sort((a,b) => b.n-a.n || a.t.nom.localeCompare(b.t.nom));
+  const max_ = Math.max(1, rang_[0]?.n || 0);
+  const tableauClics = l => l.map(x => `<div class="article">${img(x.t,x.v)}<span>${esc(x.t.nom)}<br><small>${V[x.v]}</small><i class="jauge" style="width:${x.n/max_*100}%"></i></span><strong>${x.n}</strong></div>`).join("");
   const vues = {
+    clics: () => `<h1>Clics par maillot</h1><div class="cartes">${stat("Clics au total", rang_.reduce((a,x) => a+x.n, 0), "Un par maillot et par visiteur")}${stat("Jamais cliqués", rang_.filter(x => !x.n).length, "Sur "+rang_.length+" maillots")}</div>
+      <div class="cartes" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start"><div class="bloc"><h2>Les 10 plus cliqués</h2>${tableauClics(rang_.filter(x => x.n).slice(0,10)) || "<p>Aucun clic pour le moment.</p>"}</div>
+      <div class="bloc"><h2>Les 10 moins cliqués</h2>${tableauClics(rang_.slice(-10).reverse())}</div></div>
+      <div class="bloc"><details><summary>Classement complet</summary>${tableauClics(rang_)}</details></div>`,
     apercu: () => `<h1>Bon retour 👋</h1><div class="cartes">
       ${stat("Visites aujourd'hui", total(1), "Hier : " + (parJour[iso(1)] || 0))}${stat("7 derniers jours", total(7), "Visites")}${stat("30 derniers jours", total(30), "Visites")}${stat("Total", somme(visites), "Depuis la mise en ligne")}${stat("Maillots ajoutés", ajouts.length, "Depuis le panel")}</div>
       <div class="deux"><div class="bloc"><div class="ligne"><h2>Visites par jour</h2><div>${[7,30,90].map(n => `<button data-j="${n}" class="${periode===n?"on":""}">${n} j</button>`).join(" ")}</div></div>
@@ -304,7 +323,7 @@ async function tableau(){
     liste: () => `<h1>Maillots ajoutés</h1><div class="bloc">${ajouts.map(m => ligne(m,true)).join("") || "<p>Aucun maillot ajouté pour le moment.</p>"}</div>`
   };
   $("#page").innerHTML = `<div class="dash"><aside class="cote"><strong class="logo">Noa_Hos</strong>
-    ${[["apercu","Vue d'ensemble"],["ajout","Ajouter un maillot"],["liste","Mes maillots"]].map(([k,n]) => `<button data-vue="${k}" class="${adminVue===k?"on":""}">${n}</button>`).join("")}
+    ${[["apercu","Vue d'ensemble"],["clics","Clics par maillot"],["ajout","Ajouter un maillot"],["liste","Mes maillots"]].map(([k,n]) => `<button data-vue="${k}" class="${adminVue===k?"on":""}">${n}</button>`).join("")}
     <a href="#">Voir le site</a><button data-sortir>Se déconnecter</button></aside><div class="zone">${vues[adminVue]()}</div></div>`;
   if(adminVue === "ajout")
   envoi(async d => {
@@ -343,10 +362,10 @@ document.addEventListener("click", async e => {
     $("#nfav").textContent = favs.length; liste();
   }
   else if(b.id==="haut") scrollTo({top:0,behavior:"smooth"});
-  else if(d.m){ rang = Math.max(0, vue.indexOf(d.m)); fiche(); }
+  else if(d.m){ compterClic(d.m); rang = Math.max(0, vue.indexOf(d.m)); fiche(); }
   else if(d.n) aller(+d.n);
-  else if(d.s){ const i = vue.indexOf(d.s); if(i<0) vue[rang] = d.s; else rang = i; fiche(); }
-  else if(d.e){ const [id,v] = d.e.split(":"); pageEquipe(team(id),v); }
+  else if(d.s){ compterClic(d.s); const i = vue.indexOf(d.s); if(i<0) vue[rang] = d.s; else rang = i; fiche(); }
+  else if(d.e){ compterClic(d.e); const [id,v] = d.e.split(":"); pageEquipe(team(id),v); }
   else if(d.voir){ $("#fiche").close(); location.hash = "equipe/" + d.voir; }
   else if(d.fav){
     favs = favs.includes(d.fav) ? favs.filter(k => k!==d.fav) : [...favs, d.fav];
