@@ -108,7 +108,7 @@ body.admin small{color:#9aa3bd}
   </div>
   <section id="page" hidden></section>
 </main>
-<footer><strong>Noa_Hos</strong><br>Photos : <a href="https://www.footylogos.com/" target="_blank" rel="noopener"><u>Source : FootyLogos</u></a> (aucun partenariat officiel)<br>Catalogue vitrine de maillots. Aucune vente sur ce site.<br><br><a href="#contact"><u>Nous contacter</u></a> &nbsp; <a href="#credits"><u>Crédits et mentions légales</u></a></footer>
+<footer><strong>Noa_Hos</strong><br>Photos : <a href="https://www.footylogos.com/" target="_blank" rel="noopener"><u></u></a><br>Catalogue vitrine de maillots. Aucune vente sur ce site.<br><br><a href="#contact"><u>Nous contacter</u></a> &nbsp; <a href="#credits"><u>Crédits et mentions légales</u></a></footer>
 <button id="haut" aria-label="Remonter en haut">↑</button>
 <dialog id="fiche"></dialog>
 <dialog id="snap"></dialog>
@@ -196,7 +196,7 @@ document.addEventListener("error", e => {
   const i = e.target;
   if(i.tagName === "IMG" && i.dataset.k){ const k = i.dataset.k; delete i.dataset.k; if(i.nextElementSibling?.className==="src") i.nextElementSibling.remove(); i.src = temp(k); }
 }, true);
-const img = (t,v,cl="") => `<img class="${cl}" data-k="${t.id}:${v}" src="${esc(t.ph[v] || temp(t.id+":"+v))}" alt="Maillot ${V[v].toLowerCase()} ${esc(t.nom)}" loading="lazy">` + ((t.ph[v]||"").includes("footylogos.com") ? `<em class="src">Source : FootyLogos</em>` : "");
+const img = (t,v,cl="") => `<img class="${cl}" data-k="${t.id}:${v}" src="${esc(t.ph[v] || temp(t.id+":"+v))}" alt="Maillot ${V[v].toLowerCase()} ${esc(t.nom)}" loading="lazy">` + ((t.ph[v]||"").includes("footylogos.com") ? `<em class="src"> </em>` : "");
 const carte = (k,avecNom) => { const [id,v] = k.split(":"), t = team(id);
   return `<button class="maillot" data-m="${k}">${img(t,v)}<span><small>${avecNom ? esc(t.nom)+", " : ""}${V[v]}</small><small>${esc(t.saison)}</small></span></button>`; };
 
