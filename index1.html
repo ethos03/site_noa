@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' file: data: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Noa_Hos</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--encre:#0c1527;--bleu:#004d98;--pale:#e8f0fb;--carte:#eef1f6;--trait:#e2e6ed}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--encre);font:14px/1.5 'Work Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;line-height:1;margin:0 0 .3em}
+h1{font-size:2.8rem}h2{font-size:1.8rem}small,.mono{font:11px 'JetBrains Mono',monospace;color:#5b6475}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit;border:1px solid #c9d0dc;background:#fff;border-radius:8px;padding:.5em .9em}
+button{cursor:pointer;font-weight:600;font-size:.86rem}button:disabled{opacity:.35}
+button.plein{background:var(--bleu);border-color:var(--bleu);color:#fff}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.6rem max(1rem,calc((100% - 1106px)/2))}
+.logo{font-size:1.6rem;margin:0}.logo b{color:var(--bleu)}
+nav{flex:1;display:flex;justify-content:safe center;overflow-x:auto;white-space:nowrap}
+nav button{border:0;border-bottom:2px solid transparent;border-radius:0;font-weight:500}nav button.on{border-color:var(--encre);font-weight:700}
+header>button{border-radius:30px}
+main{max-width:1138px;margin:auto;padding:1.8rem 1rem 3rem;min-height:70vh}
+#catalogue{display:grid;grid-template-columns:212px 1fr;gap:42px;align-items:start}
+aside>*{margin-bottom:.8rem}aside h4{font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#5b6475;border-top:1px solid var(--trait);padding-top:1rem;margin:1.1rem 0 .7rem}
+aside input,aside select{width:100%;padding:.7em .9em}
+.puces{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#filtres .on{background:var(--encre);border-color:var(--encre);color:#fff}
+#modes .on{background:var(--pale);border-color:var(--bleu);color:var(--bleu)}
+#comps button{display:block;width:100%;text-align:left;border:0;font-weight:500}#comps button.on{background:var(--pale);color:var(--bleu);font-weight:700}
+.compte{border-bottom:1px solid var(--trait);padding-bottom:.8rem}
+.equipe{display:grid;grid-template-columns:236px 1fr;gap:20px;border-bottom:1px solid var(--trait);padding:1.6rem 0}
+.tete{display:flex;justify-content:space-between;gap:.5rem;align-items:start}
+.voir{display:inline-block;border:1px solid #c9d0dc;border-radius:8px;padding:.35em .8em;font-weight:600;margin-top:1rem}
+.rang{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.maillot{border:0;padding:0;background:none;text-align:left;min-width:0}
+.maillot img{width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--carte);border-radius:14px;padding:8%}
+.maillot span{display:flex;justify-content:space-between;flex-wrap:wrap;padding-top:.4em}
+.pages{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding-top:1.3rem}.pages small{margin-right:auto}
+.pages .on{background:var(--encre);color:#fff}
+dialog{border:0;border-radius:14px;padding:0;width:min(780px,95vw);max-height:94vh;color:var(--encre)}
+dialog::backdrop{background:#22252ccc;backdrop-filter:blur(3px)}
+.barre{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:1px solid var(--trait)}
+.corps{display:grid;grid-template-columns:3fr 2fr}
+.visuel{position:relative;background:var(--carte);padding:1.5rem 2.6rem;display:grid;align-items:center}
+.grande{width:100%;aspect-ratio:5/6;object-fit:contain;background:#fff}
+.fleche{position:absolute;top:47%;border-radius:50%;width:34px;height:34px;padding:0;left:.7rem}.fleche+.fleche{left:auto;right:.7rem}
+.infos{padding:1.3rem;display:flex;flex-direction:column;gap:.5rem}
+.pill{font:11px 'JetBrains Mono',monospace;background:var(--pale);color:var(--bleu);border-radius:6px;padding:.3em .7em}.pill.noir{background:var(--encre);color:#fff}
+.mini{display:flex;gap:6px}.mini button{flex:1;min-width:0;padding:6px;background:var(--carte)}.mini img{width:100%;aspect-ratio:1;object-fit:contain}.mini .on{border:2px solid var(--encre)}
+.ligne{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin:.5rem 0}
+.fiche{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:2rem;margin-bottom:2rem}
+.form{display:grid;gap:.6rem;max-width:420px}
+#snap{width:min(420px,94vw);padding:1.2rem}
+footer{background:var(--encre);color:#c8cedb;padding:2.2rem max(1rem,calc((100% - 1106px)/2))}
+#haut{position:fixed;right:1rem;bottom:1rem;border:0;background:var(--encre);color:#fff}
+@media(max-width:820px){#catalogue,.fiche,.corps,.equipe{grid-template-columns:1fr}#comps,aside h4.c{display:none}.equipe{gap:.6rem}.rang{gap:6px}header nav{order:3;flex-basis:100%}.logo{margin-right:auto}}
+body.admin{color-scheme:dark;--encre:#eef0fa;--trait:#222842;background:radial-gradient(900px 500px at 70% 0,#2a1654,#070a16 70%) fixed #070a16;color:var(--encre)}
+body.admin>header,body.admin>footer,body.admin>#haut{display:none}
+body.admin main{max-width:none;padding:0;min-height:100vh}
+body.admin #page:not(:has(.dash)){max-width:460px;margin:auto;padding:3rem 1rem}
+body.admin input,body.admin select,body.admin button{background:#11162a;border-color:#2a3150;color:#eef0fa}
+body.admin button.plein,body.admin button.on{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.dash{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.cote{border-right:1px solid var(--trait);padding:1.2rem .8rem;display:flex;flex-direction:column;gap:.35rem}
+.cote button,.cote a{text-align:left;border:1px solid transparent;border-radius:8px;padding:.6em .9em;font-weight:600}
+body.admin .cote button{background:none}body.admin .cote button.on{background:#fff;color:#070a16}
+.zone{padding:1.8rem;min-width:0}.zone h1,.zone h2{font-family:'Work Sans',sans-serif;text-transform:none}.zone h1{font-size:1.8rem}.zone h2{font-size:1.1rem}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1rem 0}
+.bloc{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:14px;padding:1.2rem}.bloc b{display:block;font-size:2rem}
+body.admin small{color:#9aa3bd}
+.deux{display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:start}
+.barres{display:flex;align-items:flex-end;gap:2px;height:240px;margin:1rem 0 .4rem;border-bottom:1px solid var(--trait)}
+.barres i{flex:1;height:100%;position:relative;outline:none}
+.barres i::before{content:"";position:absolute;bottom:0;left:0;right:0;height:var(--h);min-height:2px;background:#8b5cf6;border-radius:4px 4px 0 0}
+.barres i:hover,.barres i:focus{background:#ffffff12}.barres i:hover::before,.barres i:focus::before{background:#c4b5fd}
+.barres i:hover::after,.barres i:focus::after{content:attr(data-t);position:absolute;top:8px;left:0;z-index:2;white-space:pre;font:12px/1.6 'Work Sans',sans-serif;font-style:normal;background:#fff;color:#070a16;padding:.6em .9em;border-radius:8px;box-shadow:0 8px 24px #0008;pointer-events:none}
+.barres i.droite::after{left:auto;right:0}
+.article{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--trait)}.article img{width:44px;height:44px;object-fit:cover;border-radius:8px}.article span{flex:1}
+@media(max-width:820px){.dash,.deux{grid-template-columns:minmax(0,1fr)}.dash{align-content:start}.cote{flex-direction:row;overflow-x:auto;white-space:nowrap;border:0;border-bottom:1px solid var(--trait)}.zone{padding:1rem}}
+.texte{max-width:680px}.texte h2{margin-top:1.6rem}
+.jauge{display:block;height:4px;background:#8b5cf6;border-radius:4px;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Noa_<b>Hos</b></a>
+  <nav id="menu" aria-label="Championnats"></nav>
+  <button id="bfav">Sélection <span class="pill" id="nfav">0</span></button>
+  <button id="bsnap">Mon Snap</button>
+</header>
+<main>
+  <div id="catalogue">
+    <aside>
+      <small id="fil"></small><h1 id="titre"></h1><small id="total"></small>
+      <input id="q" type="search" placeholder="Filtrer les équipes…" aria-label="Rechercher">
+      <h4>Version</h4><div class="puces" id="filtres"></div>
+      <h4>Tri</h4><select id="tri" aria-label="Trier"><option value="cat">Ordre du catalogue</option><option value="az">Équipes de A à Z</option><option value="za">Équipes de Z à A</option></select>
+      <h4>Affichage</h4><div class="puces" id="modes"></div>
+      <h4 class="c">Compétitions</h4><div id="comps"></div>
+    </aside>
+    <section id="liste" aria-live="polite"></section>
+  </div>
+  <section id="page" hidden></section>
+</main>
+<footer><strong>Noa_Hos</strong><br>Catalogue vitrine de maillots. Aucune vente sur ce site.<br><br><a href="#contact"><u>Nous contacter</u></a> &nbsp; <a href="#credits"><u>Crédits et mentions légales</u></a></footer>
+<button id="haut" aria-label="Remonter en haut">↑</button>
+<dialog id="fiche"></dialog>
+<dialog id="snap"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ========== À MODIFIER ========== */
+const PSEUDO = "[MON PSEUDO]";
+const EMAIL_CONTACT = "[EMAIL DE CONTACT]";   // adresse PUBLIQUE, différente de votre e-mail admin
+const SUPABASE_URL = "https://hhyfegbemnpdfhpmroqn.supabase.co";   // ex. https://abcd.supabase.co
+const SUPABASE_CLE = "sb_publishable_lZEp-PMPymQPFkToq0wgsQ_fLp25ZNs";   // clé PUBLIQUE (publishable / anon). JAMAIS la clé secret / service_role
+// [nom, championnat, saison, couleur 1, couleur 2, photo domicile, photo extérieur, photo third]
+// Une ligne par championnat : "Nom de l'équipe|couleur 1|couleur 2", séparées par ;
+// Photos attendues : nom-en-minuscules-dom.jpg, -ext.jpg, -third.jpg (ex. aston-villa-dom.jpg)
+const LIGUES = {
+ "Premier League":"Aston Villa|#6c1d45|#95bfe5;Chelsea|#034694|#ffffff;Coventry City|#59a8dc|#ffffff;Crystal Palace|#1b458f|#c4122e;Hull City|#f5a12d|#111111;Leeds United|#ffffff|#1d428a;Liverpool FC|#b5122b|#f2d36b;Arsenal|#d71920|#ffffff;Manchester City|#6cabdd|#ffffff;Manchester United|#da291c|#111111;Newcastle|#222222|#ffffff;Tottenham|#ffffff|#132257",
+ "LaLiga":"Real Madrid|#fafafa|#b79b5b;FC Barcelone|#8c1d40|#1d4f91;Atlético de Madrid|#cb3524|#ffffff",
+ "Bundesliga":"Bayern Munich|#dc052d|#ffffff;Borussia Dortmund|#fde100|#111111",
+ "Ligue 1":"Paris SG|#14284b|#c8202f;Marseille|#e9f4fa|#2a9fd6;Lyon|#f4f4f4|#1b3f94",
+ "Liga Portugal":"Benfica|#d4111e|#ffffff;FC Porto|#00428c|#ffffff;Sporting CP|#008057|#ffffff",
+ "Serie A":"Juventus|#f7f7f7|#1a1a1a;Inter Milan|#1656a5|#111111;AC Milan|#c8102e|#111111",
+ "Nations":"France|#1b2a5c|#ffffff;Portugal|#a50f23|#0a6b3d;Brésil|#f7d417|#0a7d3b"
+};
+/* ================================ */
+
+const V = {dom:"Domicile", ext:"Extérieur", third:"Third"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const teams = Object.entries(LIGUES).flatMap(([ligue,l]) => l.split(";").map(x => { const [nom,c1,c2] = x.split("|"), id = slug(nom);
+  return {id,nom,ligue,saison:"2026-27",c1,c2,ph:{dom:id+"-dom.jpg",ext:id+"-ext.jpg",third:id+"-third.jpg"}}; }));
+const team = id => teams.find(t => t.id === id);
+const db = SUPABASE_URL && SUPABASE_CLE && window.supabase
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_CLE, {auth:{storage:sessionStorage}}) : null;
+const etat = {q:"", v:"tous", tri:"cat", mode:"equipe", ligue:"Premier League", page:1};
+let favs = [], vue = [], rang = 0;
+try { favs = JSON.parse(localStorage.getItem("noa_favs")) || []; } catch {}
+
+/* Images temporaires dessinées quand une photo manque */
+function temp(k){
+  const [id,v] = k.split(":"), t = team(id);
+  if(!t) return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#e8ece7"/><text x="150" y="155" text-anchor="middle" font-family="sans-serif" font-size="18">QR code à ajouter</text></svg>');
+  const [a,b] = v==="dom" ? [t.c1,t.c2] : v==="ext" ? [t.c2,t.c1] : ["#2b3035",t.c1];
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#e8ece7"/><path d="M105 45 45 80 20 140l45 18 18-32v129h134V126l18 32 45-18-25-60-60-35q-45 40-90 0Z" fill="${a}" stroke="#22272b" stroke-width="3"/><path d="M105 45q45 40 90 0M25 128l45 18M275 128l-45 18" fill="none" stroke="${b}" stroke-width="11"/><text x="150" y="285" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#22272b">Photo à venir</text></svg>`);
+}
+document.addEventListener("error", e => {
+  const i = e.target;
+  if(i.tagName === "IMG" && i.dataset.k){ const k = i.dataset.k; delete i.dataset.k; i.src = temp(k); }
+}, true);
+const img = (t,v,cl="") => `<img class="${cl}" data-k="${t.id}:${v}" src="${esc(t.ph[v] || temp(t.id+":"+v))}" alt="Maillot ${V[v].toLowerCase()} ${esc(t.nom)}" loading="lazy">`;
+const carte = (k,avecNom) => { const [id,v] = k.split(":"), t = team(id);
+  return `<button class="maillot" data-m="${k}">${img(t,v)}<span><small>${avecNom ? esc(t.nom)+", " : ""}${V[v]}</small><small>${esc(t.saison)}</small></span></button>`; };
+
+/* ---------- Catalogue ---------- */
+function menu(){
+  const ligues = [...new Set(teams.map(t => t.ligue))];
+  $("#menu").innerHTML = ["",...ligues].map(l => `<button data-l="${esc(l)}" class="${etat.ligue===l?"on":""}">${esc(l||"Tout")}</button>`).join("");
+  $("#filtres").innerHTML = Object.entries({tous:"Tous",...V}).map(([k,n]) => `<button data-v="${k}" class="${etat.v===k?"on":""}" aria-pressed="${etat.v===k}">${n}</button>`).join("");
+  $("#modes").innerHTML = [["equipe","Par équipe"],["maillot","Maillots"]].map(([k,n]) => `<button data-mode="${k}" class="${etat.mode===k?"on":""}" aria-pressed="${etat.mode===k}">${n}</button>`).join("");
+  $("#comps").innerHTML = $("#menu").innerHTML;
+  const n = teams.filter(t => !etat.ligue || t.ligue===etat.ligue).length;
+  $("#titre").textContent = etat.ligue || "Tous les maillots";
+  $("#fil").textContent = "Accueil / " + (etat.ligue || "Catalogue");
+  $("#total").textContent = `${n} équipes · ${n*3} maillots`;
+}
+function liste(){
+  const q = slug(etat.q.trim()), versions = etat.v==="tous" ? Object.keys(V) : [etat.v];
+  const l = teams.filter(t => (!etat.ligue || t.ligue===etat.ligue) && (slug(t.nom).includes(q) || slug(t.ligue).includes(q)))
+    .sort((a,b) => etat.tri==="cat" ? 0 : a.nom.localeCompare(b.nom) * (etat.tri==="za" ? -1 : 1));
+  vue = l.flatMap(t => versions.map(v => t.id+":"+v));
+  const eq = etat.mode==="equipe", items = eq ? l : vue, par = eq ? 8 : 24;
+  const max = Math.max(1, Math.ceil(items.length/par)); etat.page = Math.min(etat.page, max);
+  const part = items.slice((etat.page-1)*par, etat.page*par);
+  const pages = Array.from({length:max}, (_,i) => `<button data-g="${i+1}" class="${etat.page===i+1?"on":""}">${i+1}</button>`).join("");
+  $("#liste").innerHTML = `<div class="compte"><small>${l.length} équipes · ${vue.length} visuels</small></div>` + (!items.length ? "<p>Aucun maillot trouvé. Essayez un autre nom ou une autre compétition.</p>" :
+    (eq ? part.map(t => `<article class="equipe"><div><div class="tete"><h2>${esc(t.nom)}</h2><button data-eq="${t.id}" aria-label="Ajouter ${esc(t.nom)} à ma sélection">${Object.keys(V).every(v => favs.includes(t.id+":"+v)) ? "★" : "☆"}</button></div><small>${esc(t.ligue)} · ${versions.length}/3 visuels</small><br><a class="voir" href="#equipe/${t.id}">Fiche équipe →</a></div><div class="rang">${versions.map(v => carte(t.id+":"+v)).join("")}</div></article>`).join("")
+        : `<div class="grille">${part.map(k => carte(k,true)).join("")}</div>`)
+    + `<div class="pages"><small>Page ${etat.page} / ${max} · ${(etat.page-1)*par+1}–${(etat.page-1)*par+part.length} sur ${items.length}</small><button data-p="-1" ${etat.page===1?"disabled":""}>Précédent</button>${pages}<button data-p="1" ${etat.page===max?"disabled":""}>Suivant</button></div>`);
+}
+
+/* Compte un clic par maillot et par onglet (jamais les clics de l'administrateur) */
+async function compterClic(k){
+  if(!db) return;
+  try {
+    if((await db.auth.getSession()).data.session || sessionStorage.getItem("noa_clic_"+k)) return;
+    sessionStorage.setItem("noa_clic_"+k,"1");
+    await db.rpc("compter_clic",{p_cle:k});
+  } catch {}
+}
+
+/* ---------- Fenêtre maillot ---------- */
+function fiche(){
+  const [id,v] = vue[rang].split(":"), t = team(id), d = $("#fiche");
+  d.innerHTML = `<div class="barre"><small>${rang+1} / ${vue.length}</small><button data-fermer aria-label="Fermer">✕</button></div>
+  <div class="corps"><div class="visuel">${img(t,v,"grande")}<button class="fleche" data-n="-1" aria-label="Précédent">‹</button><button class="fleche" data-n="1" aria-label="Suivant">›</button></div>
+  <div class="infos"><div><span class="pill noir">${V[v]}</span> <span class="pill">${esc(t.ligue)}</span></div><h2>${esc(t.nom)}</h2><small>Saison ${esc(t.saison)}</small>
+  <strong>Jeu de maillots de l'équipe</strong>
+  <div class="mini">${Object.keys(V).map(x => `<button data-s="${id}:${x}" class="${x===v?"on":""}">${img(t,x)}<small>${V[x]}</small></button>`).join("")}</div>
+  <button class="plein" style="margin-top:auto" data-voir="${id}">Voir la fiche équipe</button><button data-fav="${vue[rang]}">${favs.includes(vue[rang]) ? "Retirer de ma sélection" : "Ajouter à ma sélection"}</button></div></div>`;
+  if(!d.open) d.showModal();
+}
+const aller = n => { rang = (rang+n+vue.length) % vue.length; fiche(); };
+
+/* ---------- Pages ---------- */
+function route(){
+  const [p,id] = location.hash.slice(1).split("/"), t = p==="equipe" && team(id);
+  const autre = t || p==="favoris" || p==="admin" || p==="contact" || p==="credits";
+  $("#catalogue").hidden = !!autre; $("#page").hidden = !autre;
+  if($("#fiche").open) $("#fiche").close();
+  document.body.classList.toggle("admin", p==="admin");
+  menu();
+  if(!autre) return liste();
+  if(p==="admin") return admin();
+  if(p==="favoris"){
+    vue = favs.filter(k => team(k.split(":")[0]));
+    $("#page").innerHTML = `<h1>Ma sélection</h1>` + (vue.length ? `<div class="grille">${vue.map(k => carte(k,true)).join("")}</div>` : `<p>Ouvrez un maillot puis choisissez « Ajouter à ma sélection ». <a href="#">Voir le catalogue</a></p>`);
+  } else if(p==="contact") pageContact();
+  else if(p==="credits") pageCredits();
+  else pageEquipe(t,"dom");
+  scrollTo(0,0);
+}
+const courriel = () => EMAIL_CONTACT.includes("@") ? `<a href="mailto:${esc(EMAIL_CONTACT)}"><u>${esc(EMAIL_CONTACT)}</u></a>` : esc(EMAIL_CONTACT);
+function pageContact(){
+  $("#page").innerHTML = `<div class="texte"><h1>Nous contacter</h1><p>Une question sur un maillot, une demande de retrait d'image ou sur vos données ? Écrivez-nous.</p>
+  <h2>Snapchat</h2><img data-k="snap" src="snap-qr.png" alt="QR code Snapchat" width="220"><p>Pseudo : <strong>${esc(PSEUDO)}</strong><br><a href="https://www.snapchat.com/add/${encodeURIComponent(PSEUDO)}" target="_blank" rel="noopener noreferrer"><u>M'ajouter sur Snapchat</u></a></p>
+  <h2>E-mail</h2><p>${courriel()}</p></div>`;
+}
+function pageCredits(){
+  $("#page").innerHTML = `<div class="texte"><h1>Crédits et mentions légales</h1>
+  <h2>Éditeur</h2><p>Noa_Hos est un site édité à titre non professionnel par un particulier, dont les éléments d'identification sont communiqués à l'hébergeur.<br>Contact : ${courriel()}</p>
+  <h2>Hébergeur</h2><p>Render Services, Inc.<br>525 Brannan Street, Ste 300, San Francisco, CA 94107, États-Unis<br>Téléphone : +1 415 319 8186<br>render.com</p>
+  <h2>Données personnelles</h2>
+  <p>Ce site n'affiche pas de publicité et ne demande aucun compte aux visiteurs.</p>
+  <p>Mesure d'audience : seuls un total de visites par jour et un total de clics par maillot sont enregistrés dans notre base (Supabase, serveurs à Francfort).</p>
+  <p>Sur votre appareil : votre sélection de maillots est gardée dans le stockage local jusqu'à ce que vous l'effaciez. Des repères de visite et de clic sont gardés le temps de l'onglet.</p>
+  <p>Prestataires : Render (hébergement), Supabase (base de données), Google Fonts (polices) et jsDelivr (bibliothèque technique) reçoivent des données techniques, dont votre adresse IP, pour fournir leur service. Certains sont situés hors de l'Union européenne.</p>
+  <p>Si vous nous écrivez, vos messages servent uniquement à vous répondre.</p>
+  <p>Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, ou vous opposer à leur traitement, à l'adresse de contact. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+  <h2>Marques et images</h2><p>Les noms de clubs, de compétitions et les marques appartiennent à leurs propriétaires. Noa_Hos n'est affilié à aucun club, ligue ou équipementier. Pour demander le retrait d'une image, contactez-nous.</p>
+  <h2>Crédits techniques</h2><p>Polices Barlow Condensed, Work Sans et JetBrains Mono (licence SIL Open Font). Bibliothèque supabase-js (licence MIT).</p></div>`;
+}
+function pageEquipe(t,v){
+  const autres = teams.filter(x => x.ligue===t.ligue && x!==t);
+  vue = Object.keys(V).map(x => t.id+":"+x);
+  $("#page").innerHTML = `<p><a href="#">Retour au catalogue</a></p><div class="fiche">
+  <button class="maillot" data-m="${t.id}:${v}">${img(t,v,"grande")}</button>
+  <div><h1>${esc(t.nom)}</h1><p>Championnat : ${esc(t.ligue)}<br>Saison : ${esc(t.saison)}</p>
+  <div class="mini">${Object.keys(V).map(x => `<button data-e="${t.id}:${x}" class="${x===v?"on":""}">${img(t,x)}</button>`).join("")}</div></div></div>
+  <h2>Autres équipes de ${esc(t.ligue)}</h2>
+  <div class="grille">${autres.map(x => `<a href="#equipe/${x.id}">${img(x,"dom")}${esc(x.nom)}</a>`).join("") || "<p>Aucune autre équipe pour le moment.</p>"}</div>`;
+}
+
+/* ---------- Administration (droits vérifiés par le serveur) ---------- */
+const form = (titre,contenu,bouton) => `<h1>${titre}</h1><form class="form">${contenu}<button class="plein">${bouton}</button><p role="alert" id="msg"></p></form>`;
+const champ = (nom,label,type="text",plus="") => `<label>${label}<br><input name="${nom}" type="${type}" required ${plus}></label>`;
+const envoi = fn => { const f = $("#page form"); f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector(".plein"); b.disabled = true;
+  try { await fn(new FormData(f)); } catch(err){ $("#msg").textContent = "Échec : " + err.message; } b.disabled = false; }; };
+const ok = r => { if(r.error) throw r.error; return r.data; };
+
+async function admin(){
+  const P = $("#page");
+  if(!db){ P.innerHTML = "<h1>Administration désactivée</h1><p>Renseignez SUPABASE_URL et SUPABASE_CLE en haut du script, puis exécutez le fichier SQL fourni.</p>"; return; }
+  try {
+    const {session} = ok(await db.auth.getSession());
+    if(!session){
+      P.innerHTML = form("Connexion", champ("mail","E-mail","email",'autocomplete="username"') + champ("mdp","Mot de passe","password",'autocomplete="current-password"'), "Continuer");
+      return envoi(async d => { ok(await db.auth.signInWithPassword({email:d.get("mail"), password:d.get("mdp")})); admin(); });
+    }
+    if(ok(await db.auth.mfa.getAuthenticatorAssuranceLevel()).currentLevel !== "aal2") return a2f();
+    if(!ok(await db.rpc("is_admin"))){ await db.auth.signOut(); P.innerHTML = "<p>Ce compte n'est pas administrateur.</p>"; return; }
+    await tableau();
+  } catch(err){ P.innerHTML = `<p>Erreur : ${esc(err.message)}</p>`; }
+}
+async function a2f(){
+  const all = ok(await db.auth.mfa.listFactors()).all;
+  let f = all.find(x => x.factor_type==="totp" && x.status==="verified"), aide = "";
+  if(!f){
+    for(const x of all.filter(x => x.status==="unverified")) ok(await db.auth.mfa.unenroll({factorId:x.id}));
+    f = ok(await db.auth.mfa.enroll({factorType:"totp"}));
+    aide = `<p>Scannez ce code avec une application d'authentification (Google Authenticator, Aegis…).</p><img width="200" src="${esc(f.totp.qr_code)}" alt="QR code A2F"><p>Clé manuelle : <code style="word-break:break-all">${esc(f.totp.secret)}</code></p>`;
+  }
+  $("#page").innerHTML = form("Double authentification", aide + champ("code","Code à 6 chiffres","text",'inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"'), "Vérifier");
+  envoi(async d => { ok(await db.auth.mfa.challengeAndVerify({factorId:f.id, code:d.get("code")})); admin(); });
+}
+let adminVue = "apercu", periode = 30;
+async function tableau(){
+  const visites = ok(await db.from("visites").select("jour,n").order("jour",{ascending:false}).limit(1000));
+  const ajouts = ok(await db.from("maillots").select("*").order("cree",{ascending:false}));
+  const jour = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"});
+  const somme = l => l.reduce((s,x) => s + Number(x.n), 0);
+  const iso = i => new Date(Date.parse(jour+"T00:00Z") - i*864e5).toISOString().slice(0,10);
+  const parJour = Object.fromEntries(visites.map(x => [x.jour, Number(x.n)]));
+  const serie = Array.from({length:periode}, (_,i) => iso(periode-1-i)), haut = Math.max(1, ...serie.map(d => parJour[d] || 0));
+  const total = n => Array.from({length:n}, (_,i) => parJour[iso(i)] || 0).reduce((a,b) => a+b, 0);
+  const fr = d => d.split("-").reverse().join("/");
+  const stat = (titre,n,note) => `<div class="bloc">${titre}<b>${n.toLocaleString("fr-FR")}</b><small>${note}</small></div>`;
+  const ligne = (m,suppr) => `<div class="article"><img src="${esc(m.url)}" alt=""><span>${esc(m.equipe)}<br><small>${V[m.version]}, ${esc(m.saison)}</small></span>${suppr ? `<button data-suppr="${esc(m.id)}" data-url="${esc(m.url)}">Supprimer</button>` : ""}</div>`;
+  const clics = Object.fromEntries(ok(await db.from("clics").select("cle,n").limit(1000)).map(x => [x.cle, Number(x.n)]));
+  const rang_ = teams.flatMap(t => Object.keys(V).filter(v => t.ph[v]).map(v => ({t,v,n:clics[t.id+":"+v] || 0}))).sort((a,b) => b.n-a.n || a.t.nom.localeCompare(b.t.nom));
+  const max_ = Math.max(1, rang_[0]?.n || 0);
+  const tableauClics = l => l.map(x => `<div class="article">${img(x.t,x.v)}<span>${esc(x.t.nom)}<br><small>${V[x.v]}</small><i class="jauge" style="width:${x.n/max_*100}%"></i></span><strong>${x.n}</strong></div>`).join("");
+  const vues = {
+    clics: () => `<h1>Clics par maillot</h1><div class="cartes">${stat("Clics au total", rang_.reduce((a,x) => a+x.n, 0), "Un par maillot et par visiteur")}${stat("Jamais cliqués", rang_.filter(x => !x.n).length, "Sur "+rang_.length+" maillots")}</div>
+      <div class="cartes" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start"><div class="bloc"><h2>Les 10 plus cliqués</h2>${tableauClics(rang_.filter(x => x.n).slice(0,10)) || "<p>Aucun clic pour le moment.</p>"}</div>
+      <div class="bloc"><h2>Les 10 moins cliqués</h2>${tableauClics(rang_.slice(-10).reverse())}</div></div>
+      <div class="bloc"><details><summary>Classement complet</summary>${tableauClics(rang_)}</details></div>`,
+    apercu: () => `<h1>Bon retour 👋</h1><div class="cartes">
+      ${stat("Visites aujourd'hui", total(1), "Hier : " + (parJour[iso(1)] || 0))}${stat("7 derniers jours", total(7), "Visites")}${stat("30 derniers jours", total(30), "Visites")}${stat("Total", somme(visites), "Depuis la mise en ligne")}${stat("Maillots ajoutés", ajouts.length, "Depuis le panel")}</div>
+      <div class="deux"><div class="bloc"><div class="ligne"><h2>Visites par jour</h2><div>${[7,30,90].map(n => `<button data-j="${n}" class="${periode===n?"on":""}">${n} j</button>`).join(" ")}</div></div>
+      <div class="barres">${serie.map((d,i) => { const n = parJour[d] || 0, ecart = n - (parJour[iso(periode-i)] || 0), t = total(periode);
+        const infos = `${fr(d)}\n${n} visite${n>1?"s":""}\n${ecart>0?"+":""}${ecart} par rapport à la veille\n${t ? Math.round(n/t*100) : 0} % de la période`;
+        return `<i tabindex="0" class="${i < periode/2 ? "" : "droite"}" style="--h:${n/haut*100}%" data-t="${infos}" aria-label="${infos}"></i>`; }).join("")}</div>
+      <div class="ligne"><small>${fr(serie[0])}</small><small>Maximum : ${Math.max(0, ...serie.map(d => parJour[d] || 0))}</small><small>${fr(jour)}</small></div></div>
+      <div class="bloc"><h2>Derniers ajouts</h2>${ajouts.slice(0,5).map(m => ligne(m)).join("") || "<p>Aucun maillot ajouté pour le moment.</p>"}</div></div>`,
+    ajout: () => form("Ajouter un maillot", champ("equipe","Équipe","text",'maxlength="40" list="noms"') + `<datalist id="noms">${teams.map(t => `<option value="${esc(t.nom)}">`).join("")}</datalist>`
+      + champ("championnat","Championnat","text",'maxlength="40"') + champ("saison","Saison","text",'maxlength="10" value="2026-27"')
+      + `<label>Version<br><select name="version">${Object.entries(V).map(([k,n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>`
+      + champ("photo","Photo (JPG, PNG ou WebP, 2 Mo maximum)","file",'accept="image/jpeg,image/png,image/webp"'), "Ajouter le maillot"),
+    liste: () => `<h1>Maillots ajoutés</h1><div class="bloc">${ajouts.map(m => ligne(m,true)).join("") || "<p>Aucun maillot ajouté pour le moment.</p>"}</div>`
+  };
+  $("#page").innerHTML = `<div class="dash"><aside class="cote"><strong class="logo">Noa_Hos</strong>
+    ${[["apercu","Vue d'ensemble"],["clics","Clics par maillot"],["ajout","Ajouter un maillot"],["liste","Mes maillots"]].map(([k,n]) => `<button data-vue="${k}" class="${adminVue===k?"on":""}">${n}</button>`).join("")}
+    <a href="#">Voir le site</a><button data-sortir>Se déconnecter</button></aside><div class="zone">${vues[adminVue]()}</div></div>`;
+  if(adminVue === "ajout")
+  envoi(async d => {
+    const file = d.get("photo"), ext = {"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];
+    if(!ext || file.size > 2097152) throw new Error("photo JPG, PNG ou WebP de 2 Mo maximum");
+    const nom = crypto.randomUUID() + "." + ext, stock = db.storage.from("photos");
+    ok(await stock.upload(nom, file));
+    ok(await db.from("maillots").insert({equipe:d.get("equipe").trim(), championnat:d.get("championnat").trim(), saison:d.get("saison").trim(), version:d.get("version"), url:stock.getPublicUrl(nom).data.publicUrl}));
+    await charger(); await tableau(); $("#msg").textContent = "Maillot ajouté.";
+  });
+}
+
+/* Ajouts enregistrés en ligne, visibles par tous les visiteurs */
+async function charger(){
+  if(!db) return;
+  const {data} = await db.from("maillots").select("*").order("cree");
+  for(const m of data || []){
+    let t = team(slug(m.equipe));
+    if(!t) teams.push(t = {id:slug(m.equipe), nom:m.equipe, ligue:m.championnat, saison:m.saison, c1:"#0f7a43", c2:"#ffffff", ph:{}});
+    t.ph[m.version] = m.url;
+  }
+}
+
+/* ---------- Actions ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  if(d.l !== undefined){ etat.ligue = d.l; etat.page = 1; location.hash ? location.hash = "" : route(); }
+  else if(d.v){ etat.v = d.v; etat.page = 1; menu(); liste(); }
+  else if(d.mode){ etat.mode = d.mode; etat.page = 1; menu(); liste(); }
+  else if(d.p || d.g){ etat.page = d.g ? +d.g : etat.page + +d.p; liste(); scrollTo(0,0); }
+  else if(d.eq){
+    const k = Object.keys(V).map(v => d.eq+":"+v), tous = k.every(x => favs.includes(x));
+    favs = favs.filter(x => !k.includes(x)).concat(tous ? [] : k);
+    try { localStorage.setItem("noa_favs", JSON.stringify(favs)); } catch {}
+    $("#nfav").textContent = favs.length; liste();
+  }
+  else if(b.id==="haut") scrollTo({top:0,behavior:"smooth"});
+  else if(d.m){ compterClic(d.m); rang = Math.max(0, vue.indexOf(d.m)); fiche(); }
+  else if(d.n) aller(+d.n);
+  else if(d.s){ compterClic(d.s); const i = vue.indexOf(d.s); if(i<0) vue[rang] = d.s; else rang = i; fiche(); }
+  else if(d.e){ compterClic(d.e); const [id,v] = d.e.split(":"); pageEquipe(team(id),v); }
+  else if(d.voir){ $("#fiche").close(); location.hash = "equipe/" + d.voir; }
+  else if(d.fav){
+    favs = favs.includes(d.fav) ? favs.filter(k => k!==d.fav) : [...favs, d.fav];
+    try { localStorage.setItem("noa_favs", JSON.stringify(favs)); } catch {}
+    $("#nfav").textContent = favs.length; fiche();
+  }
+  else if("fermer" in d){ b.closest("dialog").close(); if(location.hash==="#favoris") route(); }
+  else if(d.vue){ adminVue = d.vue; await tableau(); }
+  else if(d.j){ periode = +d.j; await tableau(); }
+  else if("sortir" in d){ await db.auth.signOut(); admin(); }
+  else if(d.suppr && b.textContent !== "Confirmer"){ b.textContent = "Confirmer"; }
+  else if(d.suppr){
+    const r = await db.from("maillots").delete().eq("id", d.suppr);
+    if(r.error) return void (b.textContent = "Échec");
+    await db.storage.from("photos").remove([d.url.split("/").pop()]);
+    location.reload();
+  }
+  else if(b.id==="bfav") location.hash = "favoris";
+  else if(b.id==="bsnap"){
+    $("#snap").innerHTML = `<div class="ligne"><h2>Mon Snap</h2><button data-fermer>Fermer</button></div><img class="grande" data-k="snap" src="snap-qr.png" alt="QR code Snapchat"><p><strong>${esc(PSEUDO)}</strong></p><a href="https://www.snapchat.com/add/${encodeURIComponent(PSEUDO)}" target="_blank" rel="noopener noreferrer">M'ajouter sur Snapchat</a>`;
+    $("#snap").showModal();
+  }
+});
+$("#q").oninput = e => { etat.q = e.target.value; etat.page = 1; liste(); };
+$("#tri").onchange = e => { etat.tri = e.target.value; etat.page = 1; liste(); };
+$("#fiche").onkeydown = e => { if(e.key==="ArrowLeft") aller(-1); if(e.key==="ArrowRight") aller(1); };
+addEventListener("hashchange", route);
+
+$("#nfav").textContent = favs.length;
+route();
+charger().then(() => { if(location.hash !== "#admin") route(); });
+if(db && location.hash !== "#admin"){
+  let vu = false; try { vu = sessionStorage.getItem("noa_vu"); sessionStorage.setItem("noa_vu","1"); } catch {}
+  if(!vu) db.rpc("compter_visite").then(() => {});
+}
+</script>
+</body>
+</html>
